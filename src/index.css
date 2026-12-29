@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    height: 100%;
+  }
+
+  body {
+    @apply font-body bg-cream-100 text-ink-800;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* prevent body scroll — main handles it */
+  }
+
+  #root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3 { @apply font-display; }
+
+  /* Prevent iOS zoom on input focus */
+  input, select, textarea { font-size: 16px !important; }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply bg-ink-900 text-cream-50 px-4 py-2.5 rounded-lg
+           font-body font-medium text-sm shadow-ledger
+           hover:shadow-ledger-hover hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-none
+           transition-all duration-150 cursor-pointer whitespace-nowrap select-none;
+  }
+  .btn-secondary {
+    @apply bg-cream-50 text-ink-800 border-2 border-ink-800 px-4 py-2.5 rounded-lg
+           font-body font-medium text-sm shadow-ledger
+           hover:shadow-ledger-hover hover:-translate-y-0.5
+           active:translate-y-0 transition-all duration-150
+           cursor-pointer whitespace-nowrap select-none;
+  }
+  .btn-danger {
+    @apply bg-rose-500 text-white px-4 py-2.5 rounded-lg
+           font-body font-medium text-sm shadow-ledger
+           hover:bg-rose-600 active:bg-rose-600
+           transition-all duration-150 cursor-pointer whitespace-nowrap select-none;
+  }
+  .btn-success {
+    @apply bg-moss-500 text-white px-4 py-2.5 rounded-lg
+           font-body font-medium text-sm shadow-ledger
+           hover:bg-moss-600 active:bg-moss-600
+           transition-all duration-150 cursor-pointer whitespace-nowrap select-none;
+  }
+  .btn-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-lg
+           hover:bg-ink-800/10 active:bg-ink-800/15 transition-colors cursor-pointer;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-cream-50 border border-ink-800/10 rounded-xl shadow-card p-4 sm:p-5;
+  }
+
+  /* ── Form controls ── */
+  .input-field {
+    @apply w-full border-2 border-ink-800/20 rounded-lg px-3 py-2.5
+           font-body bg-cream-50 text-ink-800 placeholder-ink-600/30
+           focus:outline-none focus:border-ink-800/60 transition-colors duration-150;
+  }
+  .select-field {
+    @apply w-full border-2 border-ink-800/20 rounded-lg px-3 py-2.5
+           font-body bg-cream-50 text-ink-800
+           focus:outline-none focus:border-ink-800/60 transition-colors duration-150 cursor-pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235c4a2a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 2.5rem;
+  }
+  .label {
+    @apply block text-xs font-medium font-body text-ink-700 uppercase tracking-wider mb-1.5;
+  }
+
+  /* ── Tags ── */
+  .tag         { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium font-body; }
+  .tag-income  { @apply bg-moss-500/10 text-moss-600; }
+  .tag-expense { @apply bg-rose-500/10 text-rose-600; }
+  .tag-salary  { @apply bg-gold-500/10 text-gold-600; }
+
+  /* ── Modal — slides up from bottom on mobile, centered on sm+ ── */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-end sm:items-center justify-center;
+    background: rgba(26,18,8,0.55);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.18s ease-out;
+  }
+  .modal-content {
+    @apply bg-cream-50 border-2 border-ink-800/20 w-full shadow-2xl;
+    border-radius: 1.25rem 1.25rem 0 0;
+    max-height: 92dvh;
+    max-height: 92vh;
+    animation: slideUp 0.25s ease-out;
+  }
+  @media (min-width: 640px) {
+    .modal-content {
+      border-radius: 1rem;
+      max-width: 32rem;
+    }
+  }
+
+  /* ── Progress ── */
+  .progress-bar  { @apply h-2 rounded-full bg-cream-200 overflow-hidden; }
+  .progress-fill { @apply h-full rounded-full transition-all duration-500; }
+
+  /* ── Page wrapper ── */
+  .page {
+    @apply p-3 sm:p-4 lg:p-6 space-y-3 sm:space-y-4 lg:space-y-5 animate-fade-in;
+    /* ensure content never exceeds viewport width */
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    @apply flex items-start sm:items-center justify-between flex-wrap gap-2 sm:gap-3;
+  }
+
+  /* ── Stat grid ── */
+  .stat-grid {
+    @apply grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 lg:gap-4;
+  }
+
+  /* ── Table rows ── */
+  .table-row {
+    @apply transition-colors duration-100 hover:bg-cream-100/80;
+    border-bottom: 1px solid rgba(26,18,8,0.07);
+  }
+  .table-row:last-child { border-bottom: none; }
+}
+
+/* ── Keyframes ── */
+@keyframes fadeIn  { from { opacity:0 }                                  to { opacity:1 } }
+@keyframes scaleIn { from { transform:scale(.96); opacity:0 }            to { transform:scale(1); opacity:1 } }
+@keyframes slideIn { from { transform:translateY(-8px); opacity:0 }      to { transform:translateY(0); opacity:1 } }
+@keyframes slideUp { from { transform:translateY(48px); opacity:0 }      to { transform:translateY(0); opacity:1 } }
+
+.animate-fade-in  { animation: fadeIn  .3s ease-out; }
+.animate-scale-in { animation: scaleIn .22s ease-out; }
+.animate-slide-in { animation: slideIn .22s ease-out; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(26,18,8,.15); border-radius:9999px; }
+
+/* ── Recharts tooltip ── */
+.recharts-default-tooltip {
+  border:2px solid #1a1208 !important;
+  border-radius:10px !important;
+  background:#fdfcf8 !important;
+  font-family:'DM Sans', sans-serif !important;
+  font-size:12px !important;
+}
